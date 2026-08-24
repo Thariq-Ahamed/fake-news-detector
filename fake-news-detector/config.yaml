@@ -1,0 +1,42 @@
+data:
+  path: data/liar_dataset
+  train_file: train.tsv
+  test_file: test.tsv
+  valid_file: valid.tsv
+
+preprocessing:
+  min_token_length: 2
+  remove_urls: true
+  remove_handles: true
+  lemmatize: true
+
+features:
+  tfidf_max_features: 5000
+  tfidf_ngram_range: [1, 2]
+  w2v_vector_size: 100
+  w2v_window: 5
+  w2v_min_count: 2
+
+svm:
+  param_grid:
+    C: [0.1, 1, 10]
+    kernel: ["linear", "rbf"]
+  cv_folds: 3
+  scoring: f1
+
+lstm:
+  max_words: 10000
+  max_len: 100
+  embed_dim: 128
+  lstm_units_1: 64
+  lstm_units_2: 32
+  dropout_1: 0.4
+  dropout_2: 0.3
+  learning_rate: 0.001
+  epochs: 15
+  batch_size: 32
+
+app:
+  host: "0.0.0.0"
+  port: 7860
+  share: false
