@@ -5,3 +5,5 @@
 
   Session   New session - 2026-08-24T16:45:44.599Z
   Continue  opencode -s ses_fcb561ae8ffeR6vMqWOuzSqwNp
+
+  Hello
